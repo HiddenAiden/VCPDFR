@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="VCPDFR" width="640" />
+<img src="assets/vcpdfr-logo.png" alt="VCPDFR" width="640" />
 
 ### Vice City Police Department: First Response
 
