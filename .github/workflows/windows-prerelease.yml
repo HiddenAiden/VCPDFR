@@ -1,0 +1,67 @@
+name: Windows x64 prerelease build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/core-framework
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out requested branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/core-framework
+
+      - name: Download and verify ViceHook 0.35.0 SDK package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'ViceHook-0.35.0-windows-x64.zip'
+          $sdkRoot = Join-Path $env:RUNNER_TEMP 'vicehook-0.35.0'
+          Invoke-WebRequest `
+            -Uri 'https://github.com/0x000NULL/vicehook/releases/download/v0.35.0/ViceHook-0.35.0-windows-x64.zip' `
+            -OutFile $archive
+          $expected = '0af7a78e013e787a2da5bc1a30c0bae83143ce22ef85f88f5a1d4d7f3673f6e3'
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "ViceHook archive SHA-256 mismatch: $actual"
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $sdkRoot
+          $sdk = Join-Path $sdkRoot 'SDK'
+          if (-not (Test-Path (Join-Path $sdk 'inc/natives.h'))) { throw 'SDK/inc/natives.h missing' }
+          if (-not (Test-Path (Join-Path $sdk 'lib/ViceHook.lib'))) { throw 'SDK/lib/ViceHook.lib missing' }
+          "VICEHOOK_SDK=$sdk" >> $env:GITHUB_ENV
+
+      - name: Configure x64 Release
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release -DVCPDFR_BUILD_PLUGIN=ON -DVCPDFR_BUILD_TESTS=ON -DVICEHOOK_SDK="$env:VICEHOOK_SDK"
+
+      - name: Build plugin and core tests
+        run: cmake --build build --config Release --parallel
+
+      - name: Run core tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Prepare plugin and SHA-256 artifact files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $plugin = Join-Path $PWD 'build/Release/VCPDFR.asi'
+          if (-not (Test-Path -LiteralPath $plugin)) { throw "Build output missing: $plugin" }
+          $hash = (Get-FileHash -LiteralPath $plugin -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  VCPDFR.asi" | Set-Content -LiteralPath (Join-Path $PWD 'build/Release/VCPDFR.asi.sha256') -Encoding ascii
+
+      - name: Upload VCPDFR test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VCPDFR-0.1.0-test-windows-x64
+          path: |
+            build/Release/VCPDFR.asi
+            build/Release/VCPDFR.asi.sha256
+          if-no-files-found: error
+          retention-days: 30
