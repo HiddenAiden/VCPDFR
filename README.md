@@ -6,102 +6,75 @@
 
 **Put on the badge. Work the streets of Leonida.**
 
-A law enforcement modification for **Grand Theft Auto VI** on PC.
+A law enforcement modification for **Grand Theft Auto VI**.
 
 <br />
 
 ![Status](https://img.shields.io/badge/status-in%20development-ff9a5a?style=for-the-badge)
-![Platform](https://img.shields.io/badge/platform-PC-ff5fa2?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-ff5fa2?style=for-the-badge)
 ![Game](https://img.shields.io/badge/game-GTA%20VI-b35cff?style=for-the-badge)
 
 </div>
 
 ---
 
-## 🌴 What is VCPDFR?
+## What is VCPDFR?
 
-**VCPDFR** turns Grand Theft Auto VI into a police simulator. Instead of running from the law, you *are* the law. Go on duty as an officer in Vice City and the rest of Leonida, patrol the streets, respond to calls, chase suspects, and make arrests.
+**VCPDFR** aims to turn Grand Theft Auto VI into a police simulator. Go on duty as an officer in Vice City and the rest of Leonida, patrol the streets, respond to calls, chase suspects, and make arrests.
 
-If you played **LCPDFR** for GTA IV or **LSPDFR** for GTA V, you already know the idea. VCPDFR brings that experience to the neon streets, swamps, and highways of GTA VI.
+If you played **LCPDFR** for GTA IV or **LSPDFR** for GTA V, you already know the idea.
 
-> ⏳ **GTA VI isn't on PC yet.** VCPDFR is being planned and built now, so it can be ready as soon as possible after the PC release.
+> **Early prototype:** the current development branch implements duty/callout state and a minimal ViceHook menu. It is not yet a playable police simulator.
 
----
+## Planned features
 
-## 🚨 Planned Features
+- Clock in at police stations and choose a department, rank and patrol vehicle.
+- Receive location-based dispatch callouts and respond with lights and sirens.
+- Conduct traffic stops, run plates and IDs, issue warnings or tickets.
+- Pursue suspects on foot and in vehicles.
+- Cuff, transport and book suspects.
+- Request backup and specialist services.
+- Extend the mod through a plugin API, custom callouts, vehicles and liveries.
 
-### 👮 Go On Duty
-- Clock in at police stations across Leonida
-- Choose your department, rank, and uniform
-- Pick a patrol vehicle from your station's fleet
-
-### 📻 Callouts
-- Dispatch sends you live calls: robberies, shots fired, crashes, domestic disturbances and more
-- Accept a call, run code 3 with lights and sirens, and handle the scene
-- Calls change based on where you are, so the Keys, the swamps and downtown Vice City all feel different
-
-### 🚓 Traffic Stops & Pursuits
-- Pull over any vehicle and talk to the driver
-- Run plates and IDs, look for warrants, search the car
-- Hand out tickets or warnings, or make an arrest
-- Pursuits where suspects ram, bail out, and run on foot
-
-### 🔗 Arrests & Booking
-- Frisk, cuff, and put suspects in the back of your cruiser
-- Take them to the station to be booked
-- Suspects may comply, argue, run, or fight back
-
-### 🆘 Backup & Services
-- Call for more units, K9, air support, EMS, the fire department, or a tow truck
-- Set up roadblocks and spike strips during chases
-
-### 🧩 Built for Modders
-- A plugin API so other people can make their own callouts, vehicles, and features
-- Support for custom vehicles, liveries, and uniform packs
-
----
-
-## 🗺️ Roadmap
+## Roadmap
 
 | Phase | Goal | Status |
 | :---: | :--- | :---: |
-| 1 | Core framework: going on duty, patrol, basic dispatch | 🟠 Planning |
+| 1 | Core framework: going on duty, patrol, basic dispatch | 🟠 Prototype |
 | 2 | Traffic stops, pursuits, arrests | ⚪ Not started |
 | 3 | Callout system and starter callouts | ⚪ Not started |
 | 4 | Backup, services, and the police computer | ⚪ Not started |
 | 5 | Plugin API and modding docs | ⚪ Not started |
-| 6 | Public release | ⚪ Waiting on GTA VI PC |
+| 6 | Public release | ⚪ Not started |
 
----
+## Current technical direction
 
-## 📦 Installation
+The first native integration targets the community modding chain for GTA VI Xbox Series build **1.0.2.1**:
 
-Installation steps will be posted here once GTA VI is out on PC and the first build is ready.
+- **Vodka Continued** runs the game files on Windows;
+- **ViceHook** loads the native `.asi` plugin and provides its SDK;
+- **VISE** is a separate compatible mod loader and is not required by the current prototype.
 
-⭐ **Star this repo** to get notified when that happens.
+These are community tools, not an official Rockstar PC SDK. Native functions must be checked individually because their names and behaviour have different verification levels.
 
----
+The game-independent core and its tests can be built without GTA VI. See [docs/development.md](docs/development.md) for build instructions, current limitations and references.
 
-## 🤝 Contributing
+## Installation
 
-Ideas, feedback, and help are welcome.
+No end-user release is available yet. Developers can build the prototype from the `feat/core-framework` branch using the instructions in [docs/development.md](docs/development.md).
 
-- **Have an idea?** Open an [issue](../../issues) and tell us about it.
-- **Want to help build it?** Fork the repo and open a pull request.
-- **Making assets?** Vehicle modelers, livery artists, and callout writers are especially wanted.
+## Contributing
 
----
+Ideas, feedback and help are welcome. Open an issue, fork the repository and submit a pull request. Vehicle modelers, livery artists and callout writers are especially welcome.
 
-## ⚖️ Disclaimer
+## Disclaimer
 
 VCPDFR is a **fan-made modification**. It is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. *Grand Theft Auto* and *GTA* are trademarks of Take-Two Interactive Software, Inc.
 
-You will need a legal copy of Grand Theft Auto VI for PC to use VCPDFR. It is meant for **single-player only**. Don't use it in GTA Online.
-
----
+Use only game files you are legally entitled to use. VCPDFR is intended for **single-player only**.
 
 <div align="center">
 
-**Stay safe out there, officer.** 🌅
+**Stay safe out there, officer.**
 
 </div>
