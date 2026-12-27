@@ -8,6 +8,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Match the ViceHook plugin template: the plugin and its static dependencies
+# must use the same MSVC runtime to avoid LNK2038 RuntimeLibrary mismatches.
+if(MSVC)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 add_library(vcpdfr_core STATIC src/core/framework.cpp)
 target_include_directories(vcpdfr_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 if(MSVC)
@@ -43,7 +49,6 @@ if(VCPDFR_BUILD_PLUGIN)
 
   add_library(VCPDFR SHARED src/plugin.cpp)
   set_target_properties(VCPDFR PROPERTIES SUFFIX ".asi")
-  set_target_properties(VCPDFR PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   target_link_libraries(VCPDFR PRIVATE vcpdfr_core "${VICEHOOK_SDK}/lib/ViceHook.lib")
   target_include_directories(VCPDFR PRIVATE "${VICEHOOK_SDK}/inc")
   target_compile_definitions(VCPDFR PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
