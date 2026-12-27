@@ -1,0 +1,17 @@
+name: Core tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build-core -DVCPDFR_BUILD_PLUGIN=OFF -DVCPDFR_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build-core --parallel
+      - name: Test
+        run: ctest --test-dir build-core --output-on-failure
